@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Agrovet Eunápolis, efeitos de interação (opcional)
+   Para desligar tudo: remova a linha do fx.css no <head> e a do fx.js no fim do <body>.
+   O site continua funcionando, só sem os efeitos.
+   ========================================================================== */
+
+/* ---------- hero: parallax, pólen e título palavra a palavra ---------- */
+.hero__bg{overflow:hidden}
+.hero__bg img{transform:translate3d(calc(var(--px,0) * -22px),calc(var(--py,0) * -14px + var(--sy,0px)),0) scale(1.08);will-change:transform}
+.hero__fx{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+.hero__h1.is-split{animation:none}
+.hero__h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .03em .14em;margin:-.05em -.03em -.14em}
+.hero__h1 .w>span{display:inline-block;animation:wordUp .95s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * 80ms + .15s)}
+@keyframes wordUp{from{transform:translateY(112%) rotate(5deg)}to{transform:none}}
+
+/* ---------- texto que preenche no scroll ---------- */
+.fx .sw{opacity:.2;transition:opacity .35s ease}
+.fx .sw.on{opacity:1}
+
+/* ---------- linha do tempo do orçamento ---------- */
+.fx .steps{position:relative}
+.fx .steps::before,.fx .steps::after{content:"";position:absolute;left:19px;top:22px;bottom:22px;width:2px;border-radius:2px}
+.fx .steps::before{background:rgba(255,255,255,.16)}
+.fx .steps::after{background:linear-gradient(180deg,var(--lima),var(--verde));box-shadow:0 0 12px rgba(110,224,84,.6);transform-origin:top;transform:scaleY(var(--tl,0))}
+.fx .steps li{position:relative;z-index:1}
+.fx .steps li::before{background:var(--g700);color:rgba(255,255,255,.7);box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);transition:background .4s,color .4s,box-shadow .4s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.fx .steps li.on::before{background:var(--lima);color:var(--g950);box-shadow:0 0 0 6px rgba(110,224,84,.2);transform:scale(1.08)}
+
+/* ---------- botão magnético e elástico ---------- */
+.btn{transform:translate(var(--mx,0px),var(--my,0px))}
+.btn--wa:hover,.btn--ghost:hover,.btn--line:hover,.btn--outline-lima:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
+.btn--wa:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.97)}
+.btn.mag-out{transition:transform .9s cubic-bezier(.34,1.9,.5,1),box-shadow .25s ease,background .2s ease,color .2s ease}
+
+/* ---------- confete de folhas ---------- */
+.cf{position:fixed;left:0;top:0;z-index:9998;width:10px;height:16px;border-radius:0 100% 0 100%;pointer-events:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hero__bg img{transform:scale(1.08)}
+  .fx .sw{opacity:1}
+  .hero__h1 .w>span{animation:none}
+  .fx .steps::after{transform:scaleY(1)}
+}
