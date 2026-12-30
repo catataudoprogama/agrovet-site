@@ -24,7 +24,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..700&display=swap">
 <link rel="preload" as="image" href="assets/img/hero.webp" media="(min-width:701px)" fetchpriority="high">
 <link rel="preload" as="image" href="assets/img/hero-m.webp" media="(max-width:700px)" fetchpriority="high">
-<script>document.documentElement.classList.add('js')</script>
+<script>
+(function (h) {
+  h.classList.add('js');
+  /* abertura: uma vez por visita, e nunca para quem pediu menos movimento */
+  try {
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('abertura')) {
+      sessionStorage.setItem('abertura', '1');
+      h.classList.add('intro');
+    }
+  } catch (e) {}
+})(document.documentElement);
+</script>
 <link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
@@ -52,6 +63,10 @@
 </head>
 <body>
 <a class="skip" href="#solucoes">Ir para as soluções</a>
+
+<div class="intro-tela" aria-hidden="true" onclick="this.remove();document.documentElement.classList.remove('intro')">
+  <img src="assets/img/logo-white.webp" width="879" height="389" alt="">
+</div>
 
 <header class="hdr" id="hdr">
   <a class="hdr__logo" href="#inicio" aria-label="Agrovet, início"><img src="assets/img/logo-white.webp" width="879" height="389" alt="Agrovet Consultoria e Insumos Agropecuários"></a>

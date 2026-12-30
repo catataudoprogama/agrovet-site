@@ -72,6 +72,22 @@ section[id],div[id]{scroll-margin-top:var(--hdr)}
   .js .hero h1 span{animation:sobe 1s cubic-bezier(.2,.75,.2,1) both .1s}
   .js .hero h1 span+span{animation-delay:.24s}
 }
+
+/* ---------- abertura animada ---------- */
+.intro-tela{display:none}
+.intro .intro-tela{display:grid;place-items:center;position:fixed;inset:0;z-index:100;background:var(--mata);cursor:pointer;
+  clip-path:polygon(0 0,100% 0,100% 100%,0 100%);animation:abre-porteira .8s cubic-bezier(.76,0,.2,1) 1.35s forwards}
+.intro-tela img{width:min(440px,68vw);animation:logo-brota .9s cubic-bezier(.2,.75,.2,1) .1s both,logo-sai .45s ease-in 1.3s forwards}
+.js.intro .hero__foto img{animation-delay:1.45s}
+.js.intro .hero h1 span{animation-delay:1.75s}
+.js.intro .hero h1 span+span{animation-delay:1.9s}
+/* o logo cresce de baixo para cima; a tela sai num corte inclinado, no ângulo das folhas */
+@keyframes logo-brota{from{clip-path:inset(100% 0 0 0);transform:translateY(26px)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes logo-sai{to{opacity:0;transform:translateY(-34px)}}
+@keyframes abre-porteira{
+  to{clip-path:polygon(0 0,100% 0,100% -30%,0 0);visibility:hidden}
+}
+
 @keyframes assenta{from{transform:scale(1.09)}to{transform:none}}
 @keyframes sobe{from{opacity:0;transform:translateY(.35em)}to{opacity:1;transform:none}}
 
